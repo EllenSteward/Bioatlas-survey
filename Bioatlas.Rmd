@@ -1,0 +1,373 @@
+---
+title: "BIOATLAS Survey Results"
+output: 
+  word_document:
+    reference_docx: template.docx 
+date: "2025-10-27"
+---
+
+```{r setup, include=FALSE}
+library(ggplot2)
+library(dplyr)
+library(labelled)
+library(gtsummary)
+library(viridis)
+library(tidyverse)
+library(janitor)
+library(knitr)
+library(kableExtra)
+library(flextable)
+library(scales)
+library(whoville)
+library(WDI)
+library(wbstats)
+library(getTBinR)
+library(geomtextpath)
+library(forcats)
+library(gt)
+library(flextable)
+load("Results/Bioatlas_2025.rda")
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, dpi = 600)
+knit_hooks$set(inline = function(x) {
+  prettyNum(x, big.mark=",")
+})
+```
+
+This document provides a summary of the TB-BIOATLAS survey results. The survey was completed by 88 stakeholders. 
+
+<br>
+
+## 1. Summary of Stakeholder Characteristics 
+
+Table 1: Distribution of the 88 stakeholders, categorized by professional role, gender, geographical representation (WHO regions), country income level, and country-specific TB incidence rate. 33 stakeholders have multiple roles and are therefore counted multiple times for the role category. 
+
+<br>
+
+```{r tablesummary}
+summarytable
+```
+
+\newpage
+
+Figure 1: Distribution of survey respondents by professional background.
+
+<br>
+
+```{r roleplot, echo = FALSE}
+rolebar
+```
+
+\newpage
+
+Figure 2: Distribution of survey respondents by gender.
+
+<br>
+
+```{r genderplot, echo=FALSE}
+genderbar
+```
+
+\newpage
+
+Figure 3: Distribution of survey respondents by country.
+
+<br>
+
+```{r countryplot, echo=FALSE}
+countrybar
+```
+
+\newpage
+
+Figure 4: Distribution of survey respondents by WHO region
+
+<br>
+
+```{r regionplot, echo=FALSE}
+regionbar
+```
+
+\newpage
+
+Figure 5: Distribution of survey respondents by their country's income classification as defined by the world bank
+
+<br>
+
+```{r incomeplot, echo=FALSE}
+incomebar
+```
+
+\newpage
+
+Figure 6: Distribution of survey respondents by TB incidence rates (per 100,000) in their countries of origin as defined by the WHO
+
+<br>
+
+```{r tbplot, echo=FALSE}
+tbbar
+```
+
+\newpage
+
+## 2. Survey Respondent Agreement with Use Cases
+
+Figure 7: Distribution of respondent agreement across 'infection' use cases.
+
+<br>
+
+```{r infection agree plot, echo=FALSE}
+infectionplot
+```
+*The percentage of individuals who responded ‘somewhat agree’ or ‘strongly agree’ is shown above the distribution for each use case.
+
+\newpage
+
+Figure 8: Distribution of respondent agreement across 'disease' use cases. 
+
+<br>
+
+```{r disease agree plot, echo=FALSE}
+diseaseplot
+```
+*The percentage of individuals who responded ‘somewhat agree’ or ‘strongly agree’ is shown above the distribution for each use case.
+
+\newpage
+
+Figure 9: Distribution of respondent agreement across 'treatment' use cases. 
+
+<br>
+
+```{r treatment agree plot, echo=FALSE}
+treatmentplot
+```
+*The percentage of individuals who responded ‘somewhat agree’ or ‘strongly agree’ is shown above the distribution for each use case.
+
+\newpage
+
+Figure 10: Distribution of respondent agreement across 'Post-TB' use cases. 
+
+<br>
+
+```{r posttreatment agree plot, echo=FALSE}
+posttreatmentplot
+```
+*The percentage of individuals who responded ‘somewhat agree’ or ‘strongly agree’ is shown above the distribution for each use case.
+
+\newpage
+
+Figure 11: Agreement level for all use cases. For each use case, the chart shows the combined percentage of respondents who either "Somewhat agree" (purple) or "Strongly agree" (green). The vertical red line at 70% represents the threshold for consensus.
+
+```{r stacked agree plot, echo=FALSE}
+stackedplot
+```
+
+\newpage
+
+Table 2: The percentage of stakeholders in each group who agreed with the use cases. Values represent the percentage of respondents who selected "Somewhat Agree" or "Strongly Agree" for each use case. Color coding indicates the level of consensus, with 70% being the threshold: green cells (≥70%) represent strong agreement, while red cells (<70%) indicate less consensus. Percentages are calculated based on the total number of times that stakeholder group was selected, not the total number of respondents.
+
+<br>
+
+```{r table ratings, echo=FALSE}
+gtsave(table_ratings_agree, 
+       filename = "table_ratings.png", 
+       path = ".", 
+       vwidth = 1000,    
+       vheight = 800,   
+       zoom = 2)         
+
+knitr::include_graphics("table_ratings.png")
+```
+
+\newpage
+
+Table 3: Summary of the feedback provided by survey respondents who disagreed (either "somewhat disagree" or "strongly disagree") with each use case
+
+<br>
+
+```{r disagree reasons, echo=FALSE}
+flextable(disagreement_df) %>%
+  set_header_labels(Reasons_For_Disagreement = "Reasons for Disagreement [Stakeholder Group]") %>%
+  fontsize(size=8, part="all") %>%
+  set_table_properties(width = 1, layout = "autofit") %>%
+  align(align = "left", part = "all") %>%
+  valign(valign = "center", part = "all") %>%
+  theme_box()  
+```
+
+\newpage
+
+Table 4: Stakeholders additional comments on use cases
+
+<br>
+
+```{r overall comments, echo=FALSE}
+ flextable(overallcom_df) %>%
+    set_header_labels(Overall_Comments = "Additional Comments [Stakeholder Group]") %>%
+    fontsize(size=8, part="all") %>%
+    set_table_properties(width = 1, layout = "autofit") %>%
+    align(align = "left", part = "all") %>%
+    valign(valign = "center", part = "all") %>%
+    theme_box()  
+```
+
+\newpage
+
+## 3. Importance of Use Cases According to Stakeholders
+
+Figure 12: Stakeholders ratings of the importance of 'infection' use cases
+
+<br>
+
+```{r infection priority, echo=FALSE}
+infectionpriority
+```
+
+\newpage
+
+Figure 13: Stakeholders ratings of the importance of 'disease' use cases
+
+<br>
+
+```{r disease priority, echo=FALSE}
+diseasepriority
+```
+
+\newpage
+
+Figure 14: Stakeholders ratings of the importance of 'treatment' use cases
+
+<br>
+
+```{r treatment priority, echo=FALSE}
+treatmentpriority
+```
+
+\newpage
+
+Figure 15: Stakeholders ratings of the importance of 'post-TB' use cases
+
+<br>
+
+```{r post treatment priority, echo=FALSE}
+posttreatmentpriority
+```
+
+\newpage
+
+Table 5: The importance of use cases by stakeholder groups. For each stakeholder group, the displayed importance value represents the mode among respondents in that group.
+
+When responses are tied (equal number of respondents selecting different importance levels), they are combined (e.g., "Low-Medium"). Specific cases like "Low-High" and "Low-Medium-High" are converted to "Medium". The "Overall" column represents the most commonly selected importance level across all individual respondents, regardless of stakeholder group.
+
+
+<br>
+
+```{r table ratings second, echo=FALSE}
+gtsave(table_ratings, 
+       filename = "table_ratings2.png", 
+       vwidth = 1800,    
+       vheight = 800,  
+       zoom = 2)       
+
+knitr::include_graphics("table_ratings2.png")
+```
+
+\newpage
+
+Table 6: Use case rankings by importance across stakeholder groups. This table presents the ranking of use cases by importance, with both an overall ranking and separate rankings for each stakeholder group. For each stakeholder group, individual responses are assigned points based on their importance ratings (Low=1, Medium=2, High=3). The mean is then calculated across all respondents (excluding those who wrote 'Prefer not to respond') within each stakeholder group for each use case and the use cases are then ranked within each group based on the mean points (rank 1 = highest total points).
+
+The overall ranking is created by assigning points (Low=1, Medium=2, High=3) to the most common response within each stakeholder group. Where there is a tie, the intermediate value is used (e.g. 1.5 where low and medium are tied). The scores are then summed across stakeholder groups and the use cases are ranked based on these total scores (rank 1 = highest total score). 
+
+The table is color-coded with darker green representing higher importance rankings (lower rank numbers) and red representing lower importance rankings (higher rank numbers).
+
+<br>
+
+```{r use case rankings, echo=FALSE}
+gtsave(new_table, 
+       filename = "newtable.png", 
+       vwidth = 1800,    
+       vheight = 800,  
+       zoom = 2)       
+
+knitr::include_graphics("newtable.png")
+```
+
+\newpage
+
+Table 7: Stakeholders additional comments on use case importance, including any additional insight on how they ascribed importance
+
+<br>
+
+```{r overall comments use, echo=FALSE}
+flextable(overallcomimp_df) %>%
+  set_header_labels(Overall_Comments = "Additional Comments [Stakeholder Group]")%>%
+  fontsize(size=8, part="all") %>%
+  set_table_properties(width = 1, layout = "autofit") %>%
+  align(align = "left", part = "all") %>%
+  valign(valign = "center", part = "all") %>%
+  theme_box()  
+```
+
+\newpage
+
+## 4. Survey Respondent Agreement with Prioritisation Criteria
+
+Figure 16:  Distribution of agreement levels across the five prioritisation criteria. The percentage of respondents who either "somewhat agree" or "strongly agree" is displayed above each distribution.
+
+<br>
+
+```{r prioritisation, echo=FALSE}
+prioritisationcriteria
+```
+*The percentage of individuals who responded ‘somewhat agree’ or ‘strongly agree’ is shown above the distribution for each prioritisation criteria.
+
+\newpage
+
+Figure 17: The percentage of stakeholders in each group who agreed with the five prioritisation criteria. Values represent the percentage of respondents who selected "Somewhat Agree" or "Strongly Agree" for each use case. Color coding indicates the level of consensus, with 70% being the threshold: green cells (≥70%) represent strong agreement, while red cells (<70%) indicate less consensus. Percentages are calculated based on the total number of times that stakeholder group was selected, not the total number of respondents.
+
+<br>
+
+```{r prioritisationtab, echo=FALSE}
+gtsave(priority_table,
+       filename = "priority_table.png",
+       vwidth = 1800,   
+       vheight = 800,   
+       zoom = 2)
+
+knitr::include_graphics("priority_table.png")
+```
+
+\newpage
+
+Table 8: Summary of the feedback provided by survey respondents who disagreed (either "somewhat disagree" or "strongly disagree") with each prioritization criteria
+
+<br>
+
+```{r prioritise disagree, echo=FALSE}
+flextable(disagreementpri_df) %>%
+  set_header_labels(Reasons_For_Disagreement = "Reasons for Disagreement [Stakeholder Group]") %>%
+  fontsize(size=8, part="all") %>%
+  set_table_properties(width = 1, layout = "autofit") %>%
+  align(align = "left", part = "all") %>%
+  valign(valign = "center", part = "all") %>%
+  theme_box()  
+```
+
+\newpage
+
+Table 9: Stakeholders additional comments on prioritisation criteria
+
+<br>
+
+```{r overall comments pri, echo=FALSE}
+flextable(overallcompri_df) %>%
+  set_header_labels(Overall_Comments = "Additional Comments [Stakeholder Group]")%>%
+  fontsize(size=8, part="all") %>%
+  set_table_properties(width = 1, layout = "autofit") %>%
+  align(align = "left", part = "all") %>%
+  valign(valign = "center", part = "all") %>%
+  theme_box()  
+```
+
+
+
+
